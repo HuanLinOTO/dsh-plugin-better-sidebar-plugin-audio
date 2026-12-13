@@ -23,7 +23,7 @@
     ],
     "paths": {
       "@deepseek-ai/cordis": [
-        "C:/Users/huanlin/.dsh/source/0.2.2-rc.1/vendor/cordis/lib/types/index.d.ts"
+        "C:/Users/huanlin/.dsh/source/0.3.0-alpha.1/vendor/cordis/lib/types/index.d.ts"
       ],
       "dsh-better-sidebar": [
         "D:/Projects/deepseek-harness/DSH-better-sidebar/lib/types/index.d.ts"

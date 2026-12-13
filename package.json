@@ -1,6 +1,6 @@
 {
   "name": "@huanlin/dsh-plugin-better-sidebar-plugin-audio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "为 dsh-better-sidebar 提供音频预览：可缩放的波形播放器（点击/拖拽定位、A-B 循环、倍速、声道切换）与实时频谱（柱状/折线/瀑布），由插件自带的 HTTP Range 媒体路由支撑（任意大小、边播边播、可拖动进度）。 | Audio preview for dsh-better-sidebar: a zoomable waveform player (click/drag seek, A-B loop, playback rate, channel switch) plus a live spectrum view (bars/line/waterfall), backed by the plugin's own HTTP Range media route (any size, seekable streaming).",
   "type": "module",
   "license": "MIT",
@@ -55,7 +55,7 @@
     "manifestVersion": 1
   },
   "engines": {
-    "node": ">=24.9.0"
+    "node": "^24.22.3 || >=26.13.1"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json",
@@ -66,10 +66,10 @@
     "harness": "node dev/build.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "dsh-better-sidebar": "^0.21.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@deepseek-ai/cordis": "~4.2.0-alpha.2",
+    "dsh-better-sidebar": ">=0.21.0 <1.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
@@ -89,12 +89,12 @@
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.1.0",
     "@types/node": "^22.20.1",
-    "@types/react": "~18.3.31",
-    "@types/react-dom": "~18.3.1",
+    "@types/react": "~19.3",
+    "@types/react-dom": "~19.3",
     "esbuild": "^0.28.2",
     "jsdom": "^25.0.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "^0.22.2",
     "typescript": "^5.9.2",
     "vitest": "^3.2.7"

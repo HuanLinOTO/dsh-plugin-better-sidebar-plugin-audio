@@ -43,10 +43,19 @@ export const META_PATH = `${ROUTE_PREFIX}/meta`
 /** Media endpoint (bytes, Range-capable). */
 export const MEDIA_PATH = `${ROUTE_PREFIX}/media`
 
+/**
+ * Admission policy of a registered route (`WebAuthPolicy` in the host
+ * webserver). Only the slice this route uses is declared: the audio surface is
+ * Web-UI internal, so it is always `required`.
+ */
+export type WebRouteAuth = 'required'
+
 /** One registered prefix route, as the host webserver service declares it. */
 export interface WebServerRoute {
   kind: 'prefix'
   path: string
+  /** Authentication policy; explicit `required` rather than the implicit default. */
+  auth?: WebRouteAuth
   handler: (request: IncomingMessage, response: ServerResponse) => void | Promise<void>
 }
 
@@ -316,6 +325,10 @@ export function registerAudioRoutes(ctx: AudioRouteContext): () => void {
   return webServer.register({
     kind: 'prefix',
     path: ROUTE_PREFIX,
+    // Web-UI internal surface: the media route is for the signed-in sidebar
+    // viewer only. Declared explicitly because the webserver's implicit
+    // default (`required`) is not part of our structural slice.
+    auth: 'required',
     handler: (request, response) => {
       void handleAudioRequest(request, response, ctx)
     },

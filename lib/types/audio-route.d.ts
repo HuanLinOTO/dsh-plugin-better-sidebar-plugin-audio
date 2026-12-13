@@ -32,10 +32,18 @@ export declare const ROUTE_PREFIX = "/audio-preview";
 export declare const META_PATH = "/audio-preview/meta";
 /** Media endpoint (bytes, Range-capable). */
 export declare const MEDIA_PATH = "/audio-preview/media";
+/**
+ * Admission policy of a registered route (`WebAuthPolicy` in the host
+ * webserver). Only the slice this route uses is declared: the audio surface is
+ * Web-UI internal, so it is always `required`.
+ */
+export type WebRouteAuth = 'required';
 /** One registered prefix route, as the host webserver service declares it. */
 export interface WebServerRoute {
     kind: 'prefix';
     path: string;
+    /** Authentication policy; explicit `required` rather than the implicit default. */
+    auth?: WebRouteAuth;
     handler: (request: IncomingMessage, response: ServerResponse) => void | Promise<void>;
 }
 /** The structural slice of the host context this half consumes. */
