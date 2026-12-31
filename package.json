@@ -66,7 +66,7 @@
     "harness": "node dev/build.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.2.0-alpha.2",
+    "@deepseek-ai/cordis": "^4.3.0",
     "dsh-better-sidebar": ">=0.21.0 <1.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
